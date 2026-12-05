@@ -1,28 +1,23 @@
 
-document.addEventListener("DOMContentLoaded", function ()
+$(document).ready(function ()
 {
-    const categorySelect = document.getElementById('category');
-    const certificateGroup = document.getElementById('certificate-group');
-    const certificateInput = document.getElementById('certificate');
+    const $category = $('#category');
+    const $certificateGroup = $('#certificate-group');
+    const $certificate = $('#certificate');
 
-    if (categorySelect && certificateGroup)
+    function toggleCertificate()
     {
-        function toggleCertificate()
+        const isStudent = $category.val() === 'Student';
+
+        $certificateGroup.toggle(isStudent);
+        $certificate.prop('required', isStudent);
+
+        if (!isStudent)
         {
-            if (categorySelect.value === 'Student')
-            {
-                certificateGroup.style.display = 'flex';
-                certificateInput.required = true;
-            }
-            else
-            {
-                certificateGroup.style.display = 'none';
-                certificateInput.required = false;
-                certificateInput.value = '';
-            }
+            $certificate.val('');
         }
-        
-        categorySelect.addEventListener('change', toggleCertificate);
-        toggleCertificate();
     }
+
+    $category.on('change', toggleCertificate);
+    toggleCertificate();
 });

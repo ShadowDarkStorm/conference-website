@@ -7,6 +7,8 @@
 
     <link rel="stylesheet" href="/conference-website/assets/css/colors.css">
     <link rel="stylesheet" href="/conference-website/assets/css/style.css">
+
+    <script src="/conference-website/assets/js/jquery.js"></script>
     
     <title>Scientific Conference</title>
 </head>

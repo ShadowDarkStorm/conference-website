@@ -1,86 +1,68 @@
-
-document.addEventListener("DOMContentLoaded", function ()
+$(document).ready(function ()
 {
 
-    const countdown = document.getElementById("countdown");
+    const $countdown = $('#countdown');
 
-    fetch("/conference-website/config/conference_date.php")
-    .then(response =>
+    $.ajax(
     {
-        if (!response.ok)
+        url: '/conference-website/config/conference_date.php',
+        method: 'GET',
+        dataType: 'json',
+
+        success: function (data)
         {
-            throw new Error("Failed to retrieve conference date");
-        }
-
-        return response.json();
-    })
-    .then(data =>
-    {
-        if (!data.success || !data.start_date)
-        {
-            countdown.innerHTML =
-                "<h3>Conference date coming soon!</h3>";
-            return;
-        }
-
-        const start_date = new Date(
-            data.start_date.replace(" ", "T")
-        ).getTime();
-
-        if (isNaN(start_date))
-        {
-            countdown.innerHTML =
-                "<h3>Invalid conference date.</h3>";
-            return;
-        }
-
-        function updateCountdown()
-    {
-
-            const now = new Date().getTime();
-            const difference = start_date - now;
-
-            if (difference <= 0)
-            {
-                countdown.innerHTML =
-                    "<h3>The conference has started!</h3>";
-
-                clearInterval(timer);
+            if (!data.success || !data.start_date) {
+                $countdown.html(
+                    '<h3>Conference date coming soon!</h3>'
+                );
                 return;
             }
 
-            const days = Math.floor(
-                difference / (1000 * 60 * 60 * 24)
-            );
+            const startDate = new Date(
+                data.start_date.replace(' ', 'T')
+            ).getTime();
 
-            const hours = Math.floor(
-                (difference / (1000 * 60 * 60)) % 24
-            );
+            if (isNaN(startDate))
+            {
+                $countdown.html('<h3>Invalid conference date.</h3>');
+                return;
+            }
 
-            const minutes = Math.floor(
-                (difference / (1000 * 60)) % 60
-            );
+            function updateCountdown()
+            {
+                const now = Date.now();
+                const difference = startDate - now;
 
-            const seconds = Math.floor(
-                (difference / 1000) % 60
-            );
+                if (difference <= 0) {
 
-            document.getElementById("days").textContent = days;
-            document.getElementById("hours").textContent = hours;
-            document.getElementById("minutes").textContent = minutes;
-            document.getElementById("seconds").textContent = seconds;
+                    $countdown.html(
+                        '<h3>The conference has started!</h3>'
+                    );
+
+                    clearInterval(timer);
+                    return;
+                }
+
+                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((difference / (1000 * 60)) % 60);
+                const seconds = Math.floor((difference / 1000) % 60);
+
+                $('#days').text(days);
+                $('#hours').text(hours);
+                $('#minutes').text(minutes);
+                $('#seconds').text(seconds);
+            }
+
+            updateCountdown();
+            const timer = setInterval(updateCountdown, 1000);
+        },
+
+        error: function (xhr, status, error)
+        {
+            console.error('Countdown error:', error);
+            $countdown.html('<h3>Unable to load conference date.</h3>');
         }
-
-        updateCountdown();
-
-        const timer = setInterval(updateCountdown, 1000);
-
-    })
-    .catch(error =>
-    {
-        console.error("Countdown error:", error);
-
-        countdown.innerHTML =
-            "<h3>Unable to load conference date.</h3>";
     });
+
 });
