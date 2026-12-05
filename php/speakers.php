@@ -59,7 +59,7 @@ catch (PDOException $e)
                                 <?php if (!empty($speaker['photo'])): ?>
 
                                     <img
-                                        src="/conference-website/assets/imgs/<?php
+                                        src="/conference-website/assets/<?php
                                             echo htmlspecialchars($speaker['photo']);
                                         ?>"
                                         alt="<?php

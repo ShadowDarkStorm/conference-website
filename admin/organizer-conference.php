@@ -187,7 +187,7 @@ function formatDateTime($value) {
 
             </div>
 
-            <a href="dashboard.php" class="back-btn">
+            <a href="organizer-dashboard.php" class="back-btn">
                 ← Back to Dashboard
             </a>
 
@@ -489,7 +489,7 @@ function formatDateTime($value) {
 
             <div class="form-actions">
 
-                <a href="dashboard.php" class="cancel-btn">
+                <a href="organizer-dashboard.php" class="cancel-btn">
                     Cancel
                 </a>
 

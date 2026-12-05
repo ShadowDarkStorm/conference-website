@@ -9,9 +9,9 @@
             <li><a href="/conference-website/admin/organizer-dashboard.php">Dashboard</a></li>
             <li><a href="/conference-website/admin/organizer-register.php">Registrations</a></li>
             <li><a href="/conference-website/admin/organizer-conference.php">Conference</a></li>
-            <li><a href="/conference-website/admin/organizer-.php">Organizers</a></li>
-            <li><a href="/conference-website/admin/organizer-.php">Program</a></li>
-            <li><a href="/conference-website/admin/organizer-.php">Speakers</a></li>
+            <li><a href="/conference-website/admin/organizer-organizers.php">Organizers</a></li>
+            <li><a href="/conference-website/admin/organizer-program.php">Program</a></li>
+            <li><a href="/conference-website/admin/organizer-speakers.php">Speakers</a></li>
         </ul>
 
     </div>

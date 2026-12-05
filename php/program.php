@@ -156,7 +156,7 @@ catch (PDOException $e)
                                         <div class="session-speaker">
 
                                             <img
-                                                src="/conference-website/assets/imgs/<?php
+                                                src="/conference-website/assets/<?php
                                                     echo htmlspecialchars($session['speaker_photo']);
                                                 ?>"
                                                 alt="<?php
