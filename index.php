@@ -1,6 +1,9 @@
 <?php include 'php/header.php'; ?>
 <?php include 'php/navbar.php'; ?>
 
+<link rel="stylesheet" href="/conference-website/assets/css/index.css">
+<script src="assets/js/timeout.js"></script>
+
 <main class="container">
 
     <section class="home">
@@ -73,7 +76,6 @@
         </div>
     </section>
 
-    <!-- About Preview -->
     <section class="about-preview">
         <div class="container">
 

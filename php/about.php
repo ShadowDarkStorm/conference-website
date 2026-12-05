@@ -26,6 +26,7 @@ catch (PDOException $e)
 <?php include 'header.php'; ?>
 <?php include 'navbar.php'; ?>
 
+<link rel="stylesheet" href="/conference-website/assets/css/about.css">
 <main>
 
     <section class="page-header">
@@ -185,8 +186,8 @@ catch (PDOException $e)
 
             <div class="team-grid">
 
-                <?php if (!empty($organizers)):
-                    foreach ($organizers as $organizer): ?>
+                <?php if (!empty($organizers)): ?>
+                    <?php foreach ($organizers as $organizer): ?>
 
                         <div class="team-card">
 

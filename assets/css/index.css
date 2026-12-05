@@ -1,0 +1,229 @@
+
+.home
+{
+    background: linear-gradient(
+        120deg,
+        var(--blue-bg),
+        var(--blue-light)
+    );
+
+    padding: 100px 0;
+}
+
+.home-content
+{
+    max-width: 950px;
+}
+
+.home-label
+{
+    display: inline-block;
+    background: var(--blue-light);
+    color: var(--primary-dark);
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+.home h1
+{
+    font-size: 52px;
+    line-height: 1.2;
+    color: var(--heading);
+    max-width: 850px;
+    margin-bottom: 25px;
+}
+
+.home h1 span
+{
+    color: var(--primary);
+}
+
+.home p
+{
+    max-width: 650px;
+    font-size: 18px;
+    color: var(--text);
+    margin-bottom: 25px;
+}
+
+.home-info
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-bottom: 30px;
+    color: #334155;
+}
+
+.home-info div
+{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.countdown-section
+{
+    padding: 55px 0;
+    text-align: center;
+    background: white;
+}
+
+.countdown-section h2
+{
+    color: var(--heading);
+    margin-bottom: 30px;
+    font-size: 28px;
+}
+
+.countdown
+{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.countdown-box
+{
+    background: var(--blue-bg);
+    padding: 20px;
+    border-radius: 10px;
+    min-width: 110px;
+}
+
+.countdown-box h3
+{
+    color: var(--primary);
+    font-size: 35px;
+}
+
+.countdown-box span
+{
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.about-preview
+{
+    padding: 80px 0;
+    background: var(--light-bg);
+}
+
+.features
+{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.feature-card
+{
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid var(--border);
+    transition: 0.3s;
+}
+
+.feature-card:hover
+{
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+.feature-card h3
+{
+    color: var(--heading);
+    margin-bottom: 10px;
+}
+
+.feature-card p
+{
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.feature-card img
+{
+    width: 50%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.about-link
+{
+    text-align: center;
+    margin-top: 35px;
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.cta-section
+{
+    background: var(--heading);
+    color: white;
+    padding: 70px 20px;
+    text-align: center;
+}
+
+.cta-section h2
+{
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.cta-section p
+{
+    color: #cbd5e1;
+    margin-bottom: 25px;
+}
+
+@media (max-width: 850px)
+{
+    .home h1
+    {
+        font-size: 38px;
+    }
+
+    .features
+    {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px)
+{
+    .home
+    {
+        padding: 65px 0;
+    }
+
+    .home h1
+    {
+        font-size: 32px;
+    }
+
+    .home p
+    {
+        font-size: 16px;
+    }
+
+    .countdown-box
+    {
+        min-width: 75px;
+        padding: 12px;
+    }
+
+    .countdown-box h3
+    {
+        font-size: 26px;
+    }
+}

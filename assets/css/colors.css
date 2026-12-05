@@ -1,0 +1,17 @@
+:root
+{
+    --primary: #0284c7;
+    --primary-dark: #0369a1;
+    --heading: #102a43;
+    --text: #475569;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --light-bg: #f8fafc;
+    --blue-bg: #eff6ff;
+    --blue-light: #dbeafe;
+    --white: #ffffff;
+    --dark-bg: #0b1f33;
+
+    --radius: 12px;
+    --transition: 0.3s ease;
+}
