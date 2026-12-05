@@ -1,0 +1,123 @@
+*
+{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body
+{
+    font-family: Arial, sans-serif;
+    background-color: #f8fafc;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+a
+{
+    text-decoration: none;
+    color: inherit;
+}
+
+.container
+{
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.navbar
+{
+    background-color: #102a43;
+    color: white;
+    padding: 20px 0;
+}
+
+.navbar .container
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo
+{
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.nav-links
+{
+    display: flex;
+    gap: 20px;
+    list-style: none;
+}
+
+.nav-links a:hover
+{
+    color: #38bdf8;
+}
+
+.register-btn
+{
+    display: inline-block;
+    background-color: #0284c7;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.register-btn:hover
+{
+    background-color: #0369a1;
+}
+
+.home {
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.home h1
+{
+    font-size: 42px;
+    color: #102a43;
+    margin-bottom: 20px;
+}
+
+.home p
+{
+    margin-bottom: 30px;
+    font-size: 18px;
+}
+
+
+.footer
+{
+    background-color: #102a43;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 60px;
+}
+
+
+@media (max-width: 850px)
+{
+    .navbar .container
+    {
+        flex-direction: column;
+    }
+
+    .nav-links
+    {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .home h1
+    {
+        font-size: 30px;
+    }
+}
