@@ -8,7 +8,7 @@
 body
 {
     font-family: Arial, sans-serif;
-    background-color: #f8fafc;
+    background: #ffffff;
     color: #1e293b;
     line-height: 1.6;
 }
@@ -28,9 +28,9 @@ a
 
 .navbar
 {
-    background-color: #102a43;
-    color: white;
+    background: #ffffff;
     padding: 20px 0;
+    border-bottom: 1px solid #e2e8f0;
 }
 
 .navbar .container
@@ -41,83 +41,611 @@ a
     gap: 20px;
 }
 
+
+
 .logo
 {
-    font-size: 22px;
+    font-size: 25px;
     font-weight: bold;
+    color: #102a43;
 }
 
 .nav-links
 {
     display: flex;
-    gap: 20px;
+    gap: 25px;
     list-style: none;
+}
+
+.nav-links a
+{
+    color: #475569;
+    font-size: 14px;
+    transition: 0.3s;
 }
 
 .nav-links a:hover
 {
-    color: #38bdf8;
+    color: #0284c7;
 }
 
 .register-btn
 {
     display: inline-block;
-    background-color: #0284c7;
+    background: #0284c7;
     color: white;
-    padding: 12px 22px;
+    padding: 12px 25px;
     border-radius: 6px;
     font-weight: bold;
+    transition: 0.3s;
 }
 
 .register-btn:hover
 {
-    background-color: #0369a1;
+    background: #0369a1;
 }
 
-.home {
-    text-align: center;
-    padding: 100px 20px;
+
+
+.home
+{
+    background: linear-gradient(
+        120deg,
+        #eff6ff,
+        #dbeafe
+    );
+    padding: 100px 0;
+}
+
+.home-content
+{
+    max-width: 950px;
+}
+
+.home-label
+{
+    display: inline-block;
+    background: #dbeafe;
+    color: #0369a1;
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
 }
 
 .home h1
 {
-    font-size: 42px;
+    font-size: 52px;
+    line-height: 1.2;
     color: #102a43;
-    margin-bottom: 20px;
+    max-width: 850px;
+    margin-bottom: 25px;
+}
+
+.home h1 span
+{
+    color: #0284c7;
 }
 
 .home p
 {
-    margin-bottom: 30px;
+    max-width: 650px;
     font-size: 18px;
+    color: #475569;
+    margin-bottom: 25px;
 }
 
+.home-info
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-bottom: 30px;
+    color: #334155;
+}
+
+.home-info div
+{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+
+
+
+
+.countdown-section
+{
+    padding: 55px 0;
+    text-align: center;
+    background: #ffffff;
+}
+
+.countdown-section h2
+{
+    color: #102a43;
+    margin-bottom: 30px;
+    font-size: 28px;
+}
+
+.countdown
+{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.countdown-box
+{
+    background: #eff6ff;
+    padding: 20px;
+    border-radius: 10px;
+    min-width: 110px;
+}
+
+.countdown-box h3
+{
+    color: #0284c7;
+    font-size: 35px;
+}
+
+.countdown-box span
+{
+    color: #64748b;
+    font-size: 14px;
+}
+
+
+
+
+
+.about-preview
+{
+    padding: 80px 0;
+    background: #f8fafc;
+}
+
+.section-heading
+{
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading span
+{
+    color: #0284c7;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.section-heading h2
+{
+    font-size: 34px;
+    color: #102a43;
+    margin: 10px 0;
+}
+
+.section-heading p
+{
+    color: #64748b;
+}
+
+.features
+{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.feature-card
+{
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+    transition: 0.3s;
+}
+
+.feature-card:hover
+{
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+.feature-card h3
+{
+    color: #102a43;
+    margin-bottom: 10px;
+}
+
+.feature-card p
+{
+    color: #64748b;
+    font-size: 14px;
+}
+
+.feature-card img
+{
+    width: 50%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+
+
+
+.about-link
+{
+    text-align: center;
+    margin-top: 35px;
+    color: #0284c7;
+    font-weight: bold;
+}
+
+.cta-section
+{
+    background: #102a43;
+    color: white;
+    padding: 70px 20px;
+    text-align: center;
+}
+
+.cta-section h2
+{
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.cta-section p
+{
+    color: #cbd5e1;
+    margin-bottom: 25px;
+}
 
 .footer
 {
-    background-color: #102a43;
+    background: #0b1f33;
     color: white;
     text-align: center;
     padding: 25px;
-    margin-top: 60px;
 }
-
 
 @media (max-width: 850px)
 {
+
     .navbar .container
-    {
+   
+{
         flex-direction: column;
     }
 
     .nav-links
-    {
+   
+{
         flex-wrap: wrap;
         justify-content: center;
     }
 
     .home h1
+   
+{
+        font-size: 38px;
+    }
+
+    .features
+   
+{
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px)
+{
+
+    .home
     {
-        font-size: 30px;
+        padding: 65px 0;
+    }
+
+    .home h1
+    {
+        font-size: 32px;
+    }
+
+    .home p
+    {
+        font-size: 16px;
+    }
+
+    .countdown-box
+    {
+        min-width: 75px;
+        padding: 12px;
+    }
+
+    .countdown-box h3
+    {
+        font-size: 26px;
+    }
+
+    .section-heading h2
+    {
+        font-size: 27px;
+    }
+}
+
+
+
+
+.page-header
+{
+    background: #eff6ff;
+    padding: 75px 0;
+    text-align: center;
+}
+
+.page-header span,
+.section-label
+{
+    color: #0284c7;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.page-header h1
+{
+    color: #102a43;
+    font-size: 42px;
+    margin: 12px 0;
+}
+
+.page-header p
+{
+    color: #64748b;
+}
+
+
+
+
+
+
+
+.about-section
+{
+    padding: 80px 0;
+}
+
+.about-content
+{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.about-text h2,
+.audience-content h2
+{
+    color: #102a43;
+    font-size: 34px;
+    margin: 15px 0;
+}
+
+.about-text p
+{
+    color: #64748b;
+    margin-bottom: 15px;
+}
+
+.about-image img
+{
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+
+
+
+
+
+
+.context-section
+{
+    background: #f8fafc;
+    padding: 75px 0;
+}
+
+.section-heading
+{
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading h2
+{
+    color: #102a43;
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.context-text
+{
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    color: #64748b;
+    line-height: 2;
+}
+
+
+
+
+.objectives-section
+{
+    padding: 80px 0;
+}
+
+.objective-grid
+{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.objective-card
+{
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.objective-card img
+{
+    width: 40%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.objective-card h3
+{
+    color: #102a43;
+    margin-bottom: 10px;
+}
+
+.objective-card p
+{
+    color: #64748b;
+    font-size: 14px;
+}
+
+.audience-section
+{
+    background: #eff6ff;
+    padding: 75px 0;
+}
+
+.audience-content
+{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.audience-content p
+{
+    color: #64748b;
+}
+
+.audience-list
+{
+    list-style: none;
+}
+
+.audience-list li
+{
+    background: white;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    color: #334155;
+}
+
+.audience-list li::before
+{
+    content: "✓";
+    color: #0284c7;
+    font-weight: bold;
+    margin-right: 12px;
+}
+
+.team-section
+{
+    padding: 80px 0;
+}
+
+.team-grid
+{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.team-card
+{
+    text-align: center;
+    padding: 25px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: white;
+}
+
+.team-card img
+{
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 15px;
+}
+
+.team-card h3
+{
+    color: #102a43;
+}
+
+.team-card span
+{
+    display: block;
+    color: #0284c7;
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+.team-card p
+{
+    color: #64748b;
+    font-size: 13px;
+}
+
+
+@media (max-width: 768px)
+{
+
+    .about-content,
+    .audience-content
+{
+        grid-template-columns: 1fr;
+    }
+
+    .objective-grid,
+    .team-grid
+{
+        grid-template-columns: 1fr;
+    }
+
+    .page-header h1
+{
+        font-size: 32px;
+    }
+
+    .about-text h2,
+    .audience-content h2
+{
+        font-size: 28px;
     }
 }
