@@ -1,5 +1,5 @@
-<?php include 'php/header.php'; ?>
-<?php include 'php/navbar.php'; ?>
+<?php include 'config/header.php'; ?>
+<?php include 'config/navbar.php'; ?>
 
 <link rel="stylesheet" href="/conference-website/assets/css/index.css">
 <script src="assets/js/timeout.js"></script>
@@ -164,4 +164,4 @@
 
 </main>
 
-<?php include 'php/footer.php'; ?>
+<?php include 'config/footer.php'; ?>

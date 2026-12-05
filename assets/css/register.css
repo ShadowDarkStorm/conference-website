@@ -1,0 +1,237 @@
+
+.registration-section
+{
+    padding: 75px 0;
+    background: var(--blue-bg);
+}
+
+.registration-form
+{
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+}
+
+.form-heading
+{
+    margin-bottom: 30px;
+}
+
+.form-heading h3,
+.sessions-group h3
+{
+    color: var(--heading);
+    font-size: 21px;
+    margin-bottom: 5px;
+}
+
+.form-heading p,
+.sessions-group > p
+{
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.form-grid
+{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.form-group
+{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.full-width
+{
+    grid-column: 1 / -1;
+}
+
+.form-group label
+{
+    color: var(--heading);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select
+{
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    outline: none;
+    font-size: 14px;
+    font-family: inherit;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus
+{
+    border-color: var(--primary);
+}
+
+.form-group small
+{
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.sessions-group
+{
+    margin-top: 35px;
+}
+
+.sessions-list
+{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.session-option
+{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.session-option:hover
+{
+    border-color: var(--primary);
+    background: var(--blue-bg);
+}
+
+.session-option input
+{
+    accent-color: var(--primary);
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+}
+
+.terms-group
+{
+    margin-top: 30px;
+}
+
+.terms-group label
+{
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--text);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.terms-group input
+{
+    margin-top: 5px;
+    accent-color: var(--primary);
+}
+
+.terms-group a
+{
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.form-actions
+{
+    margin-top: 30px;
+    text-align: right;
+}
+
+.submit-btn
+{
+    background: var(--primary);
+    color: white;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover
+{
+    background: var(--primary-dark);
+}
+
+.success-message
+{
+    max-width: 700px;
+    margin: auto;
+    padding: 40px;
+    text-align: center;
+    background: white;
+    border-radius: 10px;
+    border-left: 5px solid #28a745;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+}
+
+.success-message h3
+{
+    color: #28a745;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.success-message p
+{
+    color: var(--muted);
+}
+
+.error-message
+{
+    max-width: 850px;
+    margin: 0 auto 20px;
+    padding: 15px;
+    background: #ffe5e5;
+    color: #b42318;
+    border-radius: 6px;
+}
+
+@media (max-width: 768px)
+{
+    .registration-form
+    {
+        padding: 25px 20px;
+    }
+
+    .form-grid,
+    .sessions-list
+    {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions
+    {
+        text-align: center;
+    }
+
+    .submit-btn
+    {
+        width: 100%;
+    }
+}

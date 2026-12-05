@@ -1,6 +1,6 @@
 
-<?php include 'header.php'; ?>
-<?php include 'navbar.php'; ?>
+<?php include '../config/header.php'; ?>
+<?php include '../config/navbar.php'; ?>
 
 <link rel="stylesheet" href="/conference-website/assets/css/faq.css">
 
@@ -296,4 +296,4 @@
 
 </script>
 
-<?php include 'footer.php'; ?>
+<?php include '../config/footer.php'; ?>

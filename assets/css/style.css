@@ -48,6 +48,13 @@ a
     color: var(--heading);
 }
 
+.nav-order
+{
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
 .nav-links
 {
     display: flex;
