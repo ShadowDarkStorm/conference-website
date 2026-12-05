@@ -192,7 +192,7 @@ catch (PDOException $e)
                         <div class="team-card">
 
                             <img
-                                src="/conference-website/assets/imgs/<?php
+                                src="<?php
                                     echo htmlspecialchars($organizer['photo']);
                                 ?>"
                                 alt="<?php
