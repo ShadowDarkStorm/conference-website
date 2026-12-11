@@ -49,7 +49,6 @@ catch (PDOException $e)
         </div>
 
 
-        <!-- Statistics -->
         <div class="registration-stats">
 
             <div class="stat-card">
@@ -226,7 +225,7 @@ catch (PDOException $e)
                                     <form
                                         action="delete-registration.php"
                                         method="POST"
-                                        onsubmit="return confirm('Are you sure you want to delete this registration?');"
+                                        class="delete-form"
                                     >
 
                                         <input
@@ -275,55 +274,7 @@ catch (PDOException $e)
 
 </main>
 
-
-<script>
-
-const searchInput = document.getElementById('searchInput');
-const categoryFilter = document.getElementById('categoryFilter');
-const statusFilter = document.getElementById('statusFilter');
-
-const rows = document.querySelectorAll('#registrationsTable tr');
-const noResults = document.getElementById('noResults');
-
-function filterRegistrations() {
-
-    const search = searchInput.value.toLowerCase();
-    const category = categoryFilter.value.toLowerCase();
-    const status = statusFilter.value.toLowerCase();
-
-    let visibleCount = 0;
-
-    rows.forEach(row => {
-
-        const text = row.textContent.toLowerCase();
-
-        const matchesSearch = text.includes(search);
-
-        const matchesCategory =
-            !category || row.cells[3]?.textContent.trim().toLowerCase() === category;
-
-        const matchesStatus =
-            !status || row.cells[6]?.textContent.trim().toLowerCase() === status;
-
-        const visible =
-            matchesSearch && matchesCategory && matchesStatus;
-
-        row.style.display = visible ? '' : 'none';
-
-        if (visible && row.cells.length > 1) {
-            visibleCount++;
-        }
-
-    });
-
-    noResults.hidden = visibleCount !== 0;
-
-}
-
-searchInput.addEventListener('input', filterRegistrations);
-categoryFilter.addEventListener('change', filterRegistrations);
-statusFilter.addEventListener('change', filterRegistrations);
-
-</script>
+<script src="/conference-website/assets/js/org-register.js"></script>
+<script src="/conference-website/assets/js/delete-form.js"></script>
 
 <?php include '../config/footer.php'; ?>

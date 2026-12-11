@@ -95,7 +95,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         throw new Exception('Unable to save uploaded photo.');
                     }
 
-                    // Delete old photo after successful upload
                     if ($photo && file_exists('../' . ltrim($photo, '/'))) {
                         unlink('../' . ltrim($photo, '/'));
                     }

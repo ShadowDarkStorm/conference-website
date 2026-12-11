@@ -16,10 +16,16 @@ try
             p.room,
             s.name AS speaker_name,
             s.photo AS speaker_photo,
-            s.talk_topic
+            s.talk_topic,
+            ci.title AS conference_title
         FROM program p
-        LEFT JOIN speakers s ON p.speaker_id = s.id
-        ORDER BY p.session_date ASC, p.start_time ASC
+        LEFT JOIN speakers s
+            ON p.speaker_id = s.id
+        LEFT JOIN conference_info ci
+            ON p.conference_id = ci.id
+        ORDER BY
+            p.session_date ASC,
+            p.start_time ASC;
     ");
 
     $sessions = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -145,6 +151,16 @@ catch (PDOException $e)
                                                     );
                                                 ?>
                                             </span>
+                                            
+                                            <span>
+                                                <strong>Conference:</strong>
+
+                                                <?php
+                                                    echo htmlspecialchars(
+                                                        $session['conference_title'] ?? 'To be announced'
+                                                    );
+                                                ?>
+                                            </span>
 
                                         </div>
 
@@ -198,4 +214,4 @@ catch (PDOException $e)
 
 </main>
 
-<?php include 'footer.php'; ?>
+<?php include '../config/footer.php'; ?>

@@ -80,10 +80,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST')
 
         <div class="login-card">
 
-            <div class="login-icon">
-                <span>O</span>
-            </div>
-
             <div class="login-heading">
 
                 <span>ORGANIZER AREA</span>
@@ -144,7 +140,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST')
             </form>
 
             <div class="login-footer">
-                <a href="index.php">← Back to Conference Website</a>
+                <a href="../index.php">← Back to Conference Website</a>
             </div>
 
         </div>

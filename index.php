@@ -25,12 +25,12 @@
             </p>
 
             <div class="home-info">
-                <div>
+                <div id="conference">
                     <i class="fa-regular fa-calendar"></i>
                     Conference dates coming soon
                 </div>
 
-                <div>
+                <div id="venue">
                     <i class="fa-solid fa-location-dot"></i>
                     Conference venue coming soon
                 </div>
@@ -47,7 +47,7 @@
     <section class="countdown-section">
         <div class="container">
 
-            <h2>Conference Starts In</h2>
+            <h2 id="countdown-title">Conference Starts In</h2>
 
             <div class="countdown" id="countdown">
 

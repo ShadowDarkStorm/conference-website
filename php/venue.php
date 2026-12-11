@@ -1,23 +1,55 @@
+
 <?php
 
 require_once '../config/database.php';
 
-try
-{
+$conference = false;
+$conferences = [];
+$selected_id = filter_input(INPUT_GET, 'conference_id', FILTER_VALIDATE_INT);
+
+try {
+
+    // Fetch all conferences
     $stmt = $pdo->query("
-        SELECT *
+        SELECT id, title, venue, address, description, theme,
+               latitude, longitude
         FROM conference_info
         ORDER BY updated_at DESC, id DESC
-        LIMIT 1
     ");
 
-    $conference = $stmt->fetch();
+    $conferences = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    // Fetch selected conference
+    if (!empty($conferences)) {
+
+        if ($selected_id) {
+
+            $stmt = $pdo->prepare("
+                SELECT *
+                FROM conference_info
+                WHERE id = :id
+                LIMIT 1
+            ");
+
+            $stmt->execute(['id' => $selected_id]);
+            $conference = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        }
+
+        // Default to the latest conference if none selected
+        if (!$conference) {
+            $conference = $conferences[0];
+        }
+    }
 
 }
 catch (PDOException $e)
 {
+
     error_log($e->getMessage());
     $conference = false;
+    $conferences = [];
+
 }
 
 ?>
@@ -32,6 +64,44 @@ catch (PDOException $e)
     <section class="venue-section">
 
         <div class="container">
+
+            <?php if (!empty($conferences)): ?>
+
+                <div class="form-group">
+
+                    <label for="conference-select" class="venue-label">
+                        Select Conference Venue
+                    </label>
+
+                    <select
+                        id="conference-select"
+                        onchange="if(this.value) window.location.href='?conference_id=' + this.value;"
+                    >
+
+                        <?php foreach ($conferences as $item): ?>
+
+                            <option
+                                value="<?php echo (int)$item['id']; ?>"
+                                <?php echo (
+                                    $conference &&
+                                    (int)$conference['id'] === (int)$item['id']
+                                ) ? 'selected' : ''; ?>
+                            >
+                                <?php echo htmlspecialchars(
+                                    $item['title'],
+                                    ENT_QUOTES,
+                                    'UTF-8'
+                                ); ?>
+                            </option>
+
+                        <?php endforeach; ?>
+
+                    </select>
+
+                </div>
+
+            <?php endif; ?>
+
 
             <?php if ($conference && !empty($conference['venue'])): ?>
 
@@ -83,7 +153,9 @@ catch (PDOException $e)
                                     <h4>Conference</h4>
 
                                     <p>
-                                        <?php echo htmlspecialchars($conference['title']); ?>
+                                        <?php echo htmlspecialchars(
+                                            $conference['title']
+                                        ); ?>
                                     </p>
                                 </div>
 
@@ -101,7 +173,9 @@ catch (PDOException $e)
                                         <h4>Theme</h4>
 
                                         <p>
-                                            <?php echo htmlspecialchars($conference['theme']); ?>
+                                            <?php echo htmlspecialchars(
+                                                $conference['theme']
+                                            ); ?>
                                         </p>
                                     </div>
 
@@ -112,8 +186,10 @@ catch (PDOException $e)
                         </div>
 
                         <?php if (
-                            !empty($conference['latitude']) &&
-                            !empty($conference['longitude'])
+                            $conference['latitude'] !== null &&
+                            $conference['latitude'] !== '' &&
+                            $conference['longitude'] !== null &&
+                            $conference['longitude'] !== ''
                         ): ?>
 
                             <a
@@ -135,13 +211,12 @@ catch (PDOException $e)
 
                     </div>
 
-
                     <div class="venue-map">
 
                         <?php if (
                             $conference['latitude'] !== null &&
-                            $conference['longitude'] !== null &&
                             $conference['latitude'] !== '' &&
+                            $conference['longitude'] !== null &&
                             $conference['longitude'] !== ''
                         ): ?>
 
@@ -155,7 +230,7 @@ catch (PDOException $e)
                                 width="100%"
                                 height="100%"
                                 style="border:0;"
-                                allowfullscreen=""
+                                allowfullscreen
                                 loading="lazy"
                                 referrerpolicy="no-referrer-when-downgrade"
                                 title="Conference venue location"
@@ -164,14 +239,34 @@ catch (PDOException $e)
                         <?php else: ?>
 
                             <div class="map-placeholder">
+
                                 <i class="fas fa-map-marked-alt"></i>
+
                                 <h3>Map Not Available</h3>
-                                <p>Location coordinates have not been provided yet.</p>
+
+                                <p>
+                                    Location coordinates have not been provided yet.
+                                </p>
+
                             </div>
 
                         <?php endif; ?>
 
                     </div>
+
+                </div>
+
+            <?php elseif ($conference): ?>
+
+                <div class="no-venue">
+
+                    <i class="fas fa-map-marker-alt"></i>
+
+                    <h3>Venue Not Announced Yet</h3>
+
+                    <p>
+                        The venue for this conference will be announced soon.
+                    </p>
 
                 </div>
 
@@ -181,11 +276,10 @@ catch (PDOException $e)
 
                     <i class="fas fa-map-marker-alt"></i>
 
-                    <h3>Venue Not Announced Yet</h3>
+                    <h3>No Conferences Available</h3>
 
                     <p>
-                        Our conference venue will be announced soon.
-                        Please check back later!
+                        Conference information has not been added yet.
                     </p>
 
                 </div>

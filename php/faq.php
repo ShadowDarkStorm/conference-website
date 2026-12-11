@@ -255,45 +255,6 @@
 
 </main>
 
-
-<script>
-
-    const faqQuestions = document.querySelectorAll('.faq-question');
-
-    faqQuestions.forEach(question => {
-
-        question.addEventListener('click', () => {
-
-            const currentItem = question.parentElement;
-
-            const isOpen = currentItem.classList.contains('active');
-
-            document.querySelectorAll('.faq-item').forEach(item => {
-
-                item.classList.remove('active');
-
-                item.querySelector('.faq-answer').style.maxHeight = null;
-
-                item.querySelector('.faq-icon').textContent = '+';
-
-            });
-
-            if (!isOpen) {
-
-                currentItem.classList.add('active');
-
-                const answer = currentItem.querySelector('.faq-answer');
-
-                answer.style.maxHeight = answer.scrollHeight + 'px';
-
-                currentItem.querySelector('.faq-icon').textContent = '−';
-
-            }
-
-        });
-
-    });
-
-</script>
+<script src="/conference-website/assets/js/faq.js"></script>
 
 <?php include '../config/footer.php'; ?>

@@ -5,26 +5,44 @@ require_once '../config/database.php';
 
 try
 {
-    $stmt = $pdo->query("
-        SELECT *
-        FROM conference_info
-        ORDER BY id ASC
-        LIMIT 1
-    ");
-
-    $conference = $stmt->fetch(PDO::FETCH_ASSOC);
+    require_once '../config/current_conference.php';
 
     $capacity = (int)($conference['capacity'] ?? 100);
 
-    $stmt = $pdo->query("
+    $stmt = $pdo->prepare("
         SELECT
-            COUNT(*) AS total,
-            SUM(CASE WHEN status = 'confirmed' THEN 1 ELSE 0 END) AS confirmed,
-            SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END) AS pending,
-            SUM(CASE WHEN status = 'rejected' THEN 1 ELSE 0 END) AS rejected,
-            SUM(CASE WHEN status = 'waitlisted' THEN 1 ELSE 0 END) AS waitlisted
-        FROM registrations
+            COUNT(DISTINCT r.id) AS total,
+
+            COUNT(DISTINCT CASE
+                WHEN r.status = 'confirmed' THEN r.id
+            END) AS confirmed,
+
+            COUNT(DISTINCT CASE
+                WHEN r.status = 'pending' THEN r.id
+            END) AS pending,
+
+            COUNT(DISTINCT CASE
+                WHEN r.status = 'rejected' THEN r.id
+            END) AS rejected,
+
+            COUNT(DISTINCT CASE
+                WHEN r.status = 'waitlisted' THEN r.id
+            END) AS waitlisted
+
+        FROM registrations r
+
+        INNER JOIN registration_sessions rs
+            ON r.id = rs.registration_id
+
+        INNER JOIN program p
+            ON rs.session_id = p.id
+
+        WHERE p.conference_id = ?
     ");
+
+    $stmt->execute([
+        $conference['id']
+    ]);
 
     $stats = $stmt->fetch(PDO::FETCH_ASSOC);
 
@@ -164,14 +182,12 @@ catch (PDOException $e)
         </section>
 
 
-        <!-- Capacity Section -->
-
         <section class="dashboard-card capacity-section">
 
             <div class="card-heading">
 
                 <div>
-                    <h2>Conference Capacity</h2>
+                    <h2>Conference <?php echo $conference['title'] ?>'s Capacity</h2>
                     <p>Overview of available registration places.</p>
                 </div>
 

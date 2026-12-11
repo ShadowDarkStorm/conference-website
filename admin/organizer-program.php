@@ -33,7 +33,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try
     {
 
-        if ($action === 'add' || $action === 'update') {
+        if ($action === 'add' || $action === 'update')
+        {
 
             $id = (int)($_POST['id'] ?? 0);
 
@@ -44,6 +45,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $startTime = $_POST['start_time'] ?? '';
             $endTime = $_POST['end_time'] ?? '';
             $room = trim($_POST['room'] ?? '');
+            $conferenceId = filter_var (
+
+                $_POST['conference_id'] ?? '',
+                FILTER_VALIDATE_INT,
+                ['options' => ['min_range' => 1]]
+            );
+
+        if ($conferenceId === false || $conferenceId === null)
+        {
+            throw new Exception('Please select a valid conference.');
+        }
 
             if (
                 empty($title) ||
@@ -94,18 +106,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         title,
                         description,
                         speaker_id,
+                        conference_id,
                         session_date,
                         start_time,
                         end_time,
                         room
                     )
-                    VALUES (?, ?, ?, ?, ?, ?, ?)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                 ");
 
                 $stmt->execute([
                     $title,
                     $description,
                     $speakerId,
+                    $conferenceId,
                     $sessionDate,
                     $startTime,
                     $endTime,
@@ -128,6 +142,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         title = ?,
                         description = ?,
                         speaker_id = ?,
+                        conference_id = ?,
                         session_date = ?,
                         start_time = ?,
                         end_time = ?,
@@ -139,6 +154,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $title,
                     $description,
                     $speakerId,
+                    $conferenceId,
                     $sessionDate,
                     $startTime,
                     $endTime,
@@ -237,16 +253,32 @@ $stmt = $pdo->query("
 $speakers = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 $stmt = $pdo->query("
-    SELECT
-        program.*,
-        speakers.name AS speaker_name
-    FROM program
-    LEFT JOIN speakers
-        ON program.speaker_id = speakers.id
-    ORDER BY program.session_date ASC, program.start_time ASC
+    SELECT id, title
+    FROM conference_info
+    ORDER BY title ASC
 ");
 
-$programSessions = $stmt->fetchAll(PDO::FETCH_ASSOC)
+$conferences = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+$stmt = $pdo->query("
+    SELECT
+        program.*,
+        speakers.name AS speaker_name,
+        conference_info.title AS conference_name
+    FROM program
+
+    LEFT JOIN speakers
+        ON program.speaker_id = speakers.id
+
+    LEFT JOIN conference_info
+        ON program.conference_id = conference_info.id
+
+    ORDER BY
+        program.session_date ASC,
+        program.start_time ASC
+");
+
+$programSessions = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 ?>
 
@@ -271,8 +303,6 @@ $isEditing = !empty($editSession);
 
     <div class="container">
 
-        <!-- PAGE HEADING -->
-
         <div class="program-heading">
 
             <div>
@@ -292,9 +322,6 @@ $isEditing = !empty($editSession);
 
         </div>
 
-
-        <!-- NOTIFICATION -->
-
         <?php if (!empty($message)): ?>
 
             <div class="program-message <?php echo e($messageType); ?>">
@@ -303,8 +330,6 @@ $isEditing = !empty($editSession);
 
         <?php endif; ?>
 
-
-        <!-- SESSION FORM -->
 
         <section class="program-card">
 
@@ -372,6 +397,36 @@ $isEditing = !empty($editSession);
                         value="<?php echo e($editSession['title'] ?? ''); ?>"
                         required
                     >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="conference_id">Select Conference *</label>
+
+                    <select
+                        id="conference_id"
+                        name="conference_id"
+                        required
+                    >
+
+                        <option value="">-- Select a Conference --</option>
+
+                        <?php foreach ($conferences as $conference): ?>
+
+                            <option
+                                value="<?php echo e($conference['id']); ?>"
+                                <?php echo (
+                                    isset($editSession['conference_id']) &&
+                                    $editSession['conference_id'] == $conference['id']
+                                ) ? 'selected' : ''; ?>
+                            >
+                                <?php echo e($conference['title']); ?>
+                            </option>
+
+                        <?php endforeach; ?>
+
+                    </select>
 
                 </div>
 
@@ -519,8 +574,6 @@ $isEditing = !empty($editSession);
         </section>
 
 
-        <!-- PROGRAM SESSIONS TABLE -->
-
         <section class="program-card sessions-section">
 
             <div class="program-card-heading">
@@ -548,7 +601,8 @@ $isEditing = !empty($editSession);
 
                         <tr>
                             <th>Session</th>
-                            <th>Speaker ID</th>
+                            <th>Conference</th>
+                            <th>Speaker</th>
                             <th>Date</th>
                             <th>Time</th>
                             <th>Room</th>
@@ -578,6 +632,13 @@ $isEditing = !empty($editSession);
 
                                     </td>
 
+                                    <td>
+                                        <?php echo !empty($session['conference_name'])
+                                            ? e($session['conference_name'])
+                                            : 'Not assigned';
+                                        ?>
+                                    </td>
+
 
                                     <td>
                                         <?php echo $session['speaker_name']
@@ -586,7 +647,7 @@ $isEditing = !empty($editSession);
                                         ?>
                                     </td>
 
-
+ 
                                     <td>
                                         <?php echo date(
                                             'M d, Y',
@@ -630,7 +691,7 @@ $isEditing = !empty($editSession);
                                             <form
                                                 method="POST"
                                                 action="organizer-program.php"
-                                                onsubmit="return confirm('Are you sure you want to delete this session?');"
+                                                class="delete-form"
                                             >
 
                                                 <input
@@ -672,7 +733,7 @@ $isEditing = !empty($editSession);
 
                             <tr>
 
-                                <td colspan="6" class="empty-table">
+                                <td colspan="7" class="empty-table">
 
                                     No program sessions available yet.
 
@@ -695,5 +756,7 @@ $isEditing = !empty($editSession);
     </div>
 
 </main>
+
+<script src="/conference-website/assets/js/delete-form.js"></script>
 
 <?php include '../config/footer.php'; ?>
