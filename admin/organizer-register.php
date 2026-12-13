@@ -25,7 +25,7 @@ catch (PDOException $e)
 <?php include '../config/header.php'; ?>
 <?php include '../config/organizer-navbar.php'; ?>
 
-<link rel="stylesheet" href="/conference-website/assets/css/organizer-registeration.css">
+<link rel="stylesheet" href="/conference-website/assets/css/organizer-conference.css">
 
 <main>
 
@@ -36,6 +36,7 @@ catch (PDOException $e)
         <div class="management-heading">
 
             <div>
+
                 <span class="section-label">ADMINISTRATION</span>
 
                 <h1>Registration Management</h1>
@@ -44,65 +45,87 @@ catch (PDOException $e)
                     Manage conference registrations, update participant
                     information and monitor registration statuses.
                 </p>
+
             </div>
 
         </div>
 
-
-        <div class="registration-stats">
+        <div class="conference-stats">
 
             <div class="stat-card">
+
                 <span>Total Registrations</span>
+
                 <h2><?php echo count($registrations); ?></h2>
+
             </div>
 
-            <div class="stat-card">
+
+            <div class="stat-card status-pending">
+
                 <span>Pending</span>
+
                 <h2>
                     <?php
-                    echo count(array_filter($registrations,
-                        fn($r) => $r['status'] === 'pending'));
+                    echo count(array_filter(
+                        $registrations,
+                        fn($r) => ($r['status'] ?? 'pending') === 'pending'
+                    ));
                     ?>
                 </h2>
+
             </div>
 
-            <div class="stat-card">
+
+            <div class="stat-card status-confirmed">
+
                 <span>Confirmed</span>
+
                 <h2>
                     <?php
-                    echo count(array_filter($registrations,
-                        fn($r) => $r['status'] === 'confirmed'));
+                    echo count(array_filter(
+                        $registrations,
+                        fn($r) => ($r['status'] ?? '') === 'confirmed'
+                    ));
                     ?>
                 </h2>
+
             </div>
 
-            <div class="stat-card">
+
+            <div class="stat-card status-rejected">
+
                 <span>Rejected</span>
+
                 <h2>
                     <?php
-                    echo count(array_filter($registrations,
-                        fn($r) => $r['status'] === 'rejected'));
+                    echo count(array_filter(
+                        $registrations,
+                        fn($r) => ($r['status'] ?? '') === 'rejected'
+                    ));
                     ?>
                 </h2>
+
             </div>
 
         </div>
 
-
-        <!-- Registrations Table -->
-        <div class="registrations-container">
+        <div class="conferences-container">
 
             <div class="table-heading">
 
                 <div>
+
                     <h2>All Registrations</h2>
-                    <p>View and manage registered participants.</p>
+
+                    <p>
+                        View and manage registered participants.
+                    </p>
+
                 </div>
 
             </div>
 
-
-            <!-- Search and Filters -->
             <div class="filters">
 
                 <input
@@ -127,19 +150,19 @@ catch (PDOException $e)
                     <option value="pending">Pending</option>
                     <option value="confirmed">Confirmed</option>
                     <option value="rejected">Rejected</option>
-                    <option value="waitlisted">Waitlisted</option>
 
                 </select>
 
             </div>
-
-
+            
             <div class="table-wrapper">
 
-                <table class="registrations-table">
+                <table class="conferences-table">
 
                     <thead>
+
                         <tr>
+
                             <th>ID</th>
                             <th>Participant</th>
                             <th>Email</th>
@@ -148,8 +171,11 @@ catch (PDOException $e)
                             <th>Date Registered</th>
                             <th>Status</th>
                             <th>Actions</th>
+
                         </tr>
+
                     </thead>
+
 
                     <tbody id="registrationsTable">
 
@@ -163,64 +189,96 @@ catch (PDOException $e)
                                     #<?php echo (int)$registration['id']; ?>
                                 </td>
 
-                                <td class="participant-name">
 
-                                    <?php
-                                    echo htmlspecialchars(
-                                        $registration['first_name'] . ' ' .
-                                        $registration['last_name']
-                                    );
-                                    ?>
+                                <td class="conference-name">
+
+                                    <strong>
+                                        <?php echo htmlspecialchars(
+                                            ($registration['first_name'] ?? '') . ' ' .
+                                            ($registration['last_name'] ?? ''),
+                                            ENT_QUOTES,
+                                            'UTF-8'
+                                        ); ?>
+                                    </strong>
 
                                 </td>
 
-                                <td>
-                                    <?php echo htmlspecialchars($registration['email']); ?>
-                                </td>
-
-                                <td>
-                                    <?php echo htmlspecialchars($registration['category']); ?>
-                                </td>
 
                                 <td>
                                     <?php echo htmlspecialchars(
-                                        $registration['institution'] ?? 'N/A'
+                                        $registration['email'] ?? '',
+                                        ENT_QUOTES,
+                                        'UTF-8'
                                     ); ?>
                                 </td>
 
+
                                 <td>
-                                    <?php
-                                    echo date(
-                                        'd M Y',
-                                        strtotime($registration['created_at'])
-                                    );
-                                    ?>
+                                    <?php echo htmlspecialchars(
+                                        $registration['category'] ?? '',
+                                        ENT_QUOTES,
+                                        'UTF-8'
+                                    ); ?>
                                 </td>
+
+
+                                <td>
+                                    <?php echo htmlspecialchars(
+                                        $registration['institution'] ?? 'N/A',
+                                        ENT_QUOTES,
+                                        'UTF-8'
+                                    ); ?>
+                                </td>
+
+
+                                <td>
+
+                                    <?php
+
+                                    echo !empty($registration['created_at'])
+                                        ? date(
+                                            'd M Y',
+                                            strtotime($registration['created_at'])
+                                        )
+                                        : 'Not specified';
+
+                                    ?>
+
+                                </td>
+
 
                                 <td>
 
                                     <span class="status-badge status-<?php
-                                        echo htmlspecialchars($registration['status'] ?? 'pending');
+                                        echo htmlspecialchars(
+                                            $registration['status'] ?? 'pending',
+                                            ENT_QUOTES,
+                                            'UTF-8'
+                                        );
                                     ?>">
-                                        <?php
-                                        echo ucfirst(htmlspecialchars(
-                                            $registration['status'] ?? 'pending'
-                                        ));
-                                        ?>
+
+                                        <?php echo ucfirst(htmlspecialchars(
+                                            $registration['status'] ?? 'pending',
+                                            ENT_QUOTES,
+                                            'UTF-8'
+                                        )); ?>
+
                                     </span>
 
                                 </td>
 
+
                                 <td class="action-buttons">
 
                                     <a
-                                        class="edit-btn"
                                         href="edit-registration.php?id=<?php
                                             echo (int)$registration['id'];
                                         ?>"
+                                        class="edit-btn"
                                     >
                                         Edit
                                     </a>
+
 
                                     <form
                                         action="delete-registration.php"
@@ -234,7 +292,10 @@ catch (PDOException $e)
                                             value="<?php echo (int)$registration['id']; ?>"
                                         >
 
-                                        <button type="submit" class="delete-btn">
+                                        <button
+                                            type="submit"
+                                            class="delete-btn"
+                                        >
                                             Delete
                                         </button>
 
@@ -249,9 +310,11 @@ catch (PDOException $e)
                     <?php else: ?>
 
                         <tr>
+
                             <td colspan="8" class="empty-message">
                                 No registrations found.
                             </td>
+
                         </tr>
 
                     <?php endif; ?>
@@ -259,6 +322,7 @@ catch (PDOException $e)
                     </tbody>
 
                 </table>
+
 
                 <p id="noResults" class="empty-message" hidden>
                     No registrations match your search.
@@ -273,6 +337,7 @@ catch (PDOException $e)
 </section>
 
 </main>
+
 
 <script src="/conference-website/assets/js/org-register.js"></script>
 <script src="/conference-website/assets/js/delete-form.js"></script>

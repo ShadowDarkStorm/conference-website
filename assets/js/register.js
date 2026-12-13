@@ -9,6 +9,10 @@ $(document).ready(function ()
         const isStudent = $category.val() === 'Student';
 
         $certificateGroup.toggle(isStudent);
+
+        if(!certificate)
+            return;
+
         $certificate.prop('required', isStudent);
 
         if (!isStudent)

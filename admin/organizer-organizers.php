@@ -4,140 +4,82 @@
 require_once 'organizer-auth.php';
 require_once '../config/database.php';
 
-$success = '';
-$error = '';
+$message = '';
+$messageType = '';
 
-$uploadDirectory = '../assets/uploads/organizers/';
-$uploadPath = '/conference-website/assets/uploads/organizers/';
+// ==================================
+// DELETE ORGANIZER
+// ==================================
 
-if (!is_dir($uploadDirectory)) {
-    mkdir($uploadDirectory, 0755, true);
-}
+if (isset($_GET['delete'])) {
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $id = (int) $_GET['delete'];
 
-    $organizerId = filter_input(INPUT_POST, 'organizer_id', FILTER_VALIDATE_INT);
+    try {
 
-    $role = trim($_POST['role'] ?? '');
-    $institution = trim($_POST['institution'] ?? '');
+        $stmt = $pdo->prepare("
+            SELECT photo FROM organizers WHERE id = ?
+        ");
 
-    $removePhoto = isset($_POST['remove_photo']);
+        $stmt->execute([$id]);
 
-    if (!$organizerId) {
+        $organizer = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        $error = 'Invalid organizer selected.';
-
-    } else {
-
-        try {
+        if ($organizer) {
 
             $stmt = $pdo->prepare("
-                SELECT id, photo
-                FROM organizers
-                WHERE id = ?
+                DELETE FROM organizers WHERE id = ?
             ");
 
-            $stmt->execute([$organizerId]);
+            $stmt->execute([$id]);
 
-            $organizer = $stmt->fetch(PDO::FETCH_ASSOC);
+            if (!empty($organizer['photo'])) {
 
-            if (!$organizer) {
+                $photoPath = '../' . ltrim($organizer['photo'], '/');
 
-                $error = 'Organizer not found.';
-
-            } else {
-
-                $photo = $organizer['photo'];
-
-                // Remove existing photo
-                if ($removePhoto) {
-
-                    if ($photo && file_exists('../' . ltrim($photo, '/'))) {
-                        unlink('../' . ltrim($photo, '/'));
-                    }
-
-                    $photo = null;
+                if (is_file($photoPath)) {
+                    unlink($photoPath);
                 }
-
-                // Upload new photo
-                if (
-                    isset($_FILES['photo']) &&
-                    $_FILES['photo']['error'] !== UPLOAD_ERR_NO_FILE
-                ) {
-
-                    if ($_FILES['photo']['error'] !== UPLOAD_ERR_OK) {
-                        throw new Exception('Photo upload failed.');
-                    }
-
-                    $allowedTypes = [
-                        'image/jpeg' => 'jpg',
-                        'image/png' => 'png',
-                        'image/webp' => 'webp'
-                    ];
-
-                    $fileType = mime_content_type($_FILES['photo']['tmp_name']);
-
-                    if (!isset($allowedTypes[$fileType])) {
-                        throw new Exception('Only JPG, PNG and WEBP images are allowed.');
-                    }
-
-                    if ($_FILES['photo']['size'] > 5 * 1024 * 1024) {
-                        throw new Exception('Photo must not exceed 5MB.');
-                    }
-
-                    $extension = $allowedTypes[$fileType];
-
-                    $newFileName = 'organizer_' . $organizerId . '_' . bin2hex(random_bytes(8)) . '.' . $extension;
-
-                    $destination = $uploadDirectory . $newFileName;
-
-                    if (!move_uploaded_file($_FILES['photo']['tmp_name'], $destination)) {
-                        throw new Exception('Unable to save uploaded photo.');
-                    }
-
-                    if ($photo && file_exists('../' . ltrim($photo, '/'))) {
-                        unlink('../' . ltrim($photo, '/'));
-                    }
-
-                    $photo = $uploadPath . $newFileName;
-                }
-
-                $stmt = $pdo->prepare("
-                    UPDATE organizers
-                    SET role = ?,
-                        institution = ?,
-                        photo = ?
-                    WHERE id = ?
-                ");
-
-                $stmt->execute([
-                    $role ?: null,
-                    $institution ?: null,
-                    $photo,
-                    $organizerId
-                ]);
-
-                $success = 'Organizer information updated successfully.';
             }
 
-        } catch (Exception $e) {
-
-            error_log($e->getMessage());
-            $error = $e->getMessage();
-
-        } catch (PDOException $e) {
-
-            error_log($e->getMessage());
-            $error = 'A database error occurred. Please try again.';
-
+            header("Location: organizer-organizers.php?success=deleted");
+            exit;
         }
 
-    }
+    } catch (PDOException $e) {
 
+        error_log($e->getMessage());
+
+        $message = "Unable to delete organizer.";
+        $messageType = "error";
+    }
 }
 
+// ==================================
+// SUCCESS MESSAGES
+// ==================================
+
+if (isset($_GET['success'])) {
+
+    $successMessages = [
+        'added' => 'Organizer added successfully!',
+        'updated' => 'Organizer information updated successfully!',
+        'deleted' => 'Organizer deleted successfully!'
+    ];
+
+    if (isset($successMessages[$_GET['success']])) {
+
+        $message = $successMessages[$_GET['success']];
+        $messageType = "success";
+    }
+}
+
+// ==================================
+// LOAD ORGANIZERS
+// ==================================
+
 $stmt = $pdo->query("
-    SELECT id, name, email, role, institution, photo
+    SELECT *
     FROM organizers
     ORDER BY id ASC
 ");
@@ -149,192 +91,213 @@ $organizers = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <?php include '../config/header.php'; ?>
 <?php include '../config/organizer-navbar.php'; ?>
 
-<link rel="stylesheet" href="/conference-website/assets/css/organizer-organizers.css">
+<link
+    rel="stylesheet"
+    href="/conference-website/assets/css/organizer-program.css"
+>
 
-<main class="team-page">
+<main class="program-page">
 
     <div class="container">
 
-        <div class="team-heading">
+        <div class="program-heading">
 
             <div>
-                <span class="section-label">ORGANIZER AREA</span>
 
-                <h1>Edit Organizing Team</h1>
+                <span class="section-label">
+                    ORGANIZER AREA
+                </span>
+
+                <h1>Organizer Management</h1>
 
                 <p>
-                    Manage how your organizing team appears on the conference website.
-                    Update their roles, institutions and profile photos.
+                    View and manage your conference organizing team.
                 </p>
+
+            </div>
+
+            <div class="session-count">
+
+                <?php echo count($organizers); ?>
+                Total Organizers
+
             </div>
 
         </div>
 
+        <?php if ($message): ?>
 
-        <?php if ($success): ?>
+            <div class="program-message <?php echo htmlspecialchars($messageType); ?>">
 
-            <div class="alert alert-success">
-                <?php echo htmlspecialchars($success); ?>
+                <?php echo htmlspecialchars($message); ?>
+
             </div>
 
         <?php endif; ?>
 
+        <section class="program-card">
 
-        <?php if ($error): ?>
+            <div class="program-card-heading">
 
-            <div class="alert alert-error">
-                <?php echo htmlspecialchars($error); ?>
-            </div>
+                <div>
 
-        <?php endif; ?>
+                    <h2>All Organizers</h2>
 
+                    <p>
+                        View and manage organizer information.
+                    </p>
 
-        <div class="team-list">
-
-            <?php if (!empty($organizers)): ?>
-
-                <?php foreach ($organizers as $organizer): ?>
-
-                    <form
-                        class="team-card"
-                        method="POST"
-                        enctype="multipart/form-data"
-                    >
-
-                        <input
-                            type="hidden"
-                            name="organizer_id"
-                            value="<?php echo (int)$organizer['id']; ?>"
-                        >
-
-                        <div class="team-card-header">
-
-                            <div class="member-photo">
-
-                                <?php if (!empty($organizer['photo'])): ?>
-
-                                    <img
-                                        src="<?php echo htmlspecialchars(
-                                            $organizer['photo']
-                                        ); ?>"
-                                        alt="Organizer photo"
-                                    >
-
-                                <?php else: ?>
-
-                                    <div class="photo-placeholder">
-                                        <?php echo strtoupper(substr($organizer['name'], 0, 1)); ?>
-                                    </div>
-
-                                <?php endif; ?>
-
-                            </div>
-
-                            <div class="member-info">
-
-                                <h2>
-                                    <?php echo htmlspecialchars($organizer['name']); ?>
-                                </h2>
-
-                                <p>
-                                    <?php echo htmlspecialchars($organizer['email']); ?>
-                                </p>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="team-form-fields">
-
-                            <div class="form-group">
-
-                                <label>Organizer Role</label>
-
-                                <input
-                                    type="text"
-                                    name="role"
-                                    value="<?php echo htmlspecialchars($organizer['role'] ?? ''); ?>"
-                                    placeholder="e.g. Conference Chairperson"
-                                >
-
-                            </div>
-
-
-                            <div class="form-group">
-
-                                <label>Institution</label>
-
-                                <input
-                                    type="text"
-                                    name="institution"
-                                    value="<?php echo htmlspecialchars($organizer['institution'] ?? ''); ?>"
-                                    placeholder="e.g. University of Constantine"
-                                >
-
-                            </div>
-
-
-                            <div class="form-group photo-upload">
-
-                                <label>Profile Photo</label>
-
-                                <input
-                                    type="file"
-                                    name="photo"
-                                    accept=".jpg,.jpeg,.png,.webp"
-                                >
-
-                                <small>
-                                    JPG, PNG or WEBP. Maximum size: 5MB.
-                                </small>
-
-                            </div>
-
-
-                            <?php if (!empty($organizer['photo'])): ?>
-
-                                <div class="remove-photo">
-
-                                    <label>
-                                        <input
-                                            type="checkbox"
-                                            name="remove_photo"
-                                            value="1"
-                                        >
-
-                                        Remove current photo
-                                    </label>
-
-                                </div>
-
-                            <?php endif; ?>
-
-                        </div>
-
-
-                        <div class="team-card-footer">
-
-                            <button type="submit" class="save-btn">
-                                Save Changes
-                            </button>
-
-                        </div>
-
-                    </form>
-
-                <?php endforeach; ?>
-
-            <?php else: ?>
-
-                <div class="empty-team">
-                    <h2>No organizers found</h2>
-                    <p>There are currently no organizers registered in the database.</p>
                 </div>
 
-            <?php endif; ?>
+                <span class="session-count">
+                    <?php echo count($organizers); ?> Organizers
+                </span>
 
-        </div>
+            </div>
+
+            
+
+            <div style="margin-bottom: 25px;">
+
+                <a
+                    href="organizer-organizers-edit.php"
+                    class="save-btn"
+                >
+                    + Add New Organizer
+                </a>
+
+            </div>
+
+            <div class="table-container">
+
+                <table class="program-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Organizer</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Institution</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <?php if (!empty($organizers)): ?>
+
+                            <?php foreach ($organizers as $organizer): ?>
+
+                                <tr>
+
+                                    <td>
+
+                                        <div class="session-title">
+
+                                            <strong>
+
+                                                <?php echo htmlspecialchars(
+                                                    $organizer['name']
+                                                ); ?>
+
+                                            </strong>
+
+                                            <?php if (!empty($organizer['photo'])): ?>
+
+                                                <img
+                                                    src="/<?php echo htmlspecialchars(
+                                                        ltrim($organizer['photo'], '/')
+                                                    ); ?>"
+                                                    alt="Organizer photo"
+                                                    style="
+                                                        width: 45px;
+                                                        height: 45px;
+                                                        object-fit: cover;
+                                                        border-radius: 50%;
+                                                        margin-top: 8px;
+                                                    "
+                                                >
+
+                                            <?php endif; ?>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>
+
+                                        <?php echo htmlspecialchars(
+                                            $organizer['email']
+                                        ); ?>
+
+                                    </td>
+
+                                    <td>
+
+                                        <?php echo htmlspecialchars(
+                                            $organizer['role'] ?? 'Not specified'
+                                        ); ?>
+
+                                    </td>
+
+                                    <td>
+
+                                        <?php echo htmlspecialchars(
+                                            $organizer['institution'] ?? 'Not specified'
+                                        ); ?>
+
+                                    </td>
+
+                                    <td>
+
+                                        <div class="action-buttons">
+
+                                            <a
+                                                href="organizer-organizers-edit.php?edit=<?php echo (int) $organizer['id']; ?>"
+                                                class="edit-btn"
+                                            >
+                                                Edit
+                                            </a>
+
+                                            <a
+                                                href="organizer-organizers.php?delete=<?php echo (int) $organizer['id']; ?>"
+                                                class="delete-btn"
+                                                onclick="return confirm('Are you sure you want to delete this organizer?');"
+                                            >
+                                                Delete
+                                            </a>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                            <?php endforeach; ?>
+
+                        <?php else: ?>
+
+                            <tr>
+
+                                <td colspan="5" class="empty-table">
+
+                                    No organizers have been added yet.
+
+                                </td>
+
+                            </tr>
+
+                        <?php endif; ?>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
 
     </div>
 

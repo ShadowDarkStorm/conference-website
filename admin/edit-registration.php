@@ -118,7 +118,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     }
 
-    // Preserve submitted values if validation fails
     $registration = array_merge($registration, [
         'first_name' => $first_name,
         'last_name' => $last_name,
@@ -136,7 +135,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <?php include '../config/header.php'; ?>
 <?php include '../config/organizer-navbar.php'; ?>
 
-<link rel="stylesheet" href="/conference-website/assets/css/organizer-registeration.css">
+<link rel="stylesheet" href="/conference-website/assets/css/edit-registeration.css">
+<script src="../assets/js/register.js"></script>
 
 <main>
 
@@ -259,7 +259,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     <label>Registration Category</label>
 
-                    <select name="category" required>
+                    <select id="category" name="category" required>
 
                         <?php
                         $categories = [
@@ -310,6 +310,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 </div>
 
+                <div
+                    class="form-group full-width"
+                    id="certificate-group"
+                >
+
+                    <label>Enrollment Certificate</label>
+                    <?php $path = '/conference-website/' . $registration['certificate']; ?>
+                    
+                    <?php if(file_exists($path)): ?>
+
+                        <img
+                            src="<?php echo $path?>"
+                            alt="Enrollment Certificate"
+                            class="img-fluid"
+                            style="max-width: 100%; height: auto; border-radius: 8px;"
+                        >
+                    
+                    <?php else: ?>
+
+                        <p>Doesn't have certificate</p>
+
+                    <?php endif; ?>
+
+                </div>
+                
             </div>
 
 

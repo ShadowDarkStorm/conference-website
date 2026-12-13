@@ -218,7 +218,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST')
                         <div>
                             <h4>Email Us</h4>
 
-                            <p>your-email@example.com</p>
+                            <p>science-conference@gmail.com</p>
                         </div>
 
                     </div>

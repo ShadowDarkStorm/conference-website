@@ -1,0 +1,441 @@
+.management-section
+{
+    padding: 65px 0;
+    min-height: 80vh;
+    background: #f8fafc;
+}
+
+.management-heading
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.management-heading h1,
+.edit-heading h1
+{
+    font-size: 34px;
+    color: var(--heading);
+    margin: 10px 0;
+}
+
+.management-heading p,
+.edit-heading p
+{
+    color: var(--muted);
+}
+
+.registration-stats
+{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.stat-card
+{
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+}
+
+.stat-card span
+{
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.stat-card h2
+{
+    font-size: 30px;
+    color: var(--heading);
+    margin-top: 8px;
+}
+
+.registrations-container
+{
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+}
+
+.table-heading
+{
+    margin-bottom: 25px;
+}
+
+.table-heading h2
+{
+    color: var(--heading);
+    font-size: 22px;
+}
+
+.table-heading p
+{
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.filters
+{
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.filters input,
+.filters select
+{
+    padding: 12px 15px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    background: white;
+    color: var(--dark-bg);
+}
+
+.filters input
+{
+    flex: 1;
+    min-width: 200px;
+}
+
+.filters input:focus,
+.filters select:focus,
+.form-group input:focus,
+.form-group select:focus
+{
+    border-color: var(--primary);
+}
+
+.table-wrapper
+{
+    width: 100%;
+    overflow-x: auto;
+}
+
+.registrations-table
+{
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 950px;
+}
+
+.registrations-table th
+{
+    background: #f8fafc;
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 16px 12px;
+    text-align: left;
+}
+
+.registrations-table td
+{
+    padding: 16px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text);
+}
+
+.registrations-table tbody tr:hover
+{
+    background: #fafcff;
+}
+
+.participant-name
+{
+    font-weight: bold;
+    color: var(--heading) !important;
+}
+
+.status-badge
+{
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status-pending
+{
+    background: #fff4d6;
+    color: #a66b00;
+}
+
+.status-confirmed
+{
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.status-rejected
+{
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.status-waitlisted
+{
+    background: #e0e7ff;
+    color: #4338ca;
+}
+
+.action-buttons
+{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.action-buttons form
+{
+    margin: 0;
+}
+
+.edit-btn,
+.delete-btn
+{
+    border: none;
+    border-radius: 5px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.edit-btn
+{
+    background: #e0efff;
+    color: #2563eb;
+}
+
+.edit-btn:hover
+{
+    background: #c8e2ff;
+}
+
+.delete-btn
+{
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.delete-btn:hover
+{
+    background: #fecaca;
+}
+
+.empty-message
+{
+    text-align: center;
+    padding: 30px !important;
+    color: var(--muted) !important;
+}
+
+.edit-container
+{
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 35px;
+}
+
+.back-link
+{
+    display: inline-block;
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.edit-heading
+{
+    margin-bottom: 30px;
+}
+
+.registration-form
+{
+    border-top: 1px solid var(--border);
+    padding-top: 30px;
+}
+
+.form-grid
+{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.form-group
+{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label
+{
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--heading);
+}
+
+.form-group input,
+.form-group select
+{
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    outline: none;
+    font-size: 14px;
+    background: white;
+}
+
+.full-width
+{
+    grid-column: 1 / -1;
+}
+
+.form-actions
+{
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 35px;
+}
+
+.cancel-btn,
+.save-btn
+{
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+}
+
+.cancel-btn
+{
+    background: #f1f5f9;
+    color: var(--text);
+}
+
+.save-btn
+{
+    background: var(--primary);
+    color: white;
+}
+
+.save-btn:hover
+{
+    background: var(--primary-dark);
+}
+
+.error-message
+{
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.error-message p + p
+{
+    margin-top: 5px;
+}
+
+@media (max-width: 900px)
+{
+    .registration-stats
+    {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .filters
+    {
+        flex-wrap: wrap;
+    }
+
+    .filters input
+    {
+        flex-basis: 100%;
+    }
+}
+
+@media (max-width: 600px)
+{
+    .management-section
+    {
+        padding: 40px 0;
+    }
+
+    .management-heading h1,
+    .edit-heading h1
+    {
+        font-size: 27px;
+    }
+
+    .registration-stats
+    {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .stat-card
+    {
+        padding: 18px;
+    }
+
+    .registrations-container
+    {
+        padding: 15px;
+    }
+
+    .form-grid
+    {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width
+    {
+        grid-column: auto;
+    }
+
+    .edit-container
+    {
+        padding: 20px;
+    }
+
+    .form-actions
+    {
+        flex-direction: column-reverse;
+    }
+
+    .form-actions a,
+    .form-actions button
+    {
+        text-align: center;
+        width: 100%;
+    }
+}

@@ -6,28 +6,35 @@ require_once '../config/database.php';
 try
 {
     require_once '../config/current_conference.php';
-
+    
+    $title = $conference['title'] ?? "";
     $capacity = (int)($conference['capacity'] ?? 100);
+
+    $stmt = $pdo->query("
+        SELECT *
+        FROM registrations
+        ORDER BY created_at DESC
+    ");
+
+    $registrations = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+
+    $stmt = $pdo->query("
+        SELECT *
+        FROM registrations r
+        WHERE r.status = 'pending'
+        ORDER BY created_at DESC
+        LIMIT 5
+    ");
+
+    $waitlisted = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     $stmt = $pdo->prepare("
         SELECT
-            COUNT(DISTINCT r.id) AS total,
 
             COUNT(DISTINCT CASE
                 WHEN r.status = 'confirmed' THEN r.id
-            END) AS confirmed,
-
-            COUNT(DISTINCT CASE
-                WHEN r.status = 'pending' THEN r.id
-            END) AS pending,
-
-            COUNT(DISTINCT CASE
-                WHEN r.status = 'rejected' THEN r.id
-            END) AS rejected,
-
-            COUNT(DISTINCT CASE
-                WHEN r.status = 'waitlisted' THEN r.id
-            END) AS waitlisted
+            END) AS confirmed
 
         FROM registrations r
 
@@ -46,46 +53,29 @@ try
 
     $stats = $stmt->fetch(PDO::FETCH_ASSOC);
 
-
-    $total = (int)$stats['total'];
     $confirmed = (int)$stats['confirmed'];
-    $pending = (int)$stats['pending'];
-    $rejected = (int)$stats['rejected'];
-    $waitlisted = (int)$stats['waitlisted'];
 
     $remaining = max(0, $capacity - $confirmed);
 
     $occupancy = $capacity > 0
         ? min(100, round(($confirmed / $capacity) * 100))
         : 0;
-
-    $stmt = $pdo->query("
-        SELECT *
-        FROM registrations
-        ORDER BY created_at DESC
-        LIMIT 5
-    ");
-
-    $latestRegistrations = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
 }
 catch (PDOException $e)
 {
+    echo $e->getMessage();
     error_log($e->getMessage());
 
+    $title = '';
     $conference = [];
     $capacity = 100;
 
-    $total = 0;
-    $confirmed = 0;
-    $pending = 0;
-    $rejected = 0;
-    $waitlisted = 0;
-
     $remaining = 100;
     $occupancy = 0;
+    $confirmed = 0;
 
-    $latestRegistrations = [];
+    $registrations = [];
+    $waitlisted = [];
 }
 
 ?>
@@ -119,9 +109,6 @@ catch (PDOException $e)
 
         </div>
 
-
-        <!-- Statistics Cards -->
-
         <section class="stats-grid">
 
             <div class="stat-card">
@@ -132,7 +119,7 @@ catch (PDOException $e)
 
                 <div class="stat-info">
                     <p>Total Registrants</p>
-                    <h2><?php echo $total; ?></h2>
+                    <h2><?php echo count($registrations); ?></h2>
                 </div>
 
             </div>
@@ -146,7 +133,8 @@ catch (PDOException $e)
 
                 <div class="stat-info">
                     <p>Confirmed</p>
-                    <h2><?php echo $confirmed; ?></h2>
+                    <h2><?php echo count(array_filter($registrations,
+                        fn($r) => $r['status'] === 'confirmed')); ?></h2>
                 </div>
 
             </div>
@@ -160,7 +148,8 @@ catch (PDOException $e)
 
                 <div class="stat-info">
                     <p>Pending</p>
-                    <h2><?php echo $pending; ?></h2>
+                    <h2><?php echo count(array_filter($registrations,
+                        fn($r) => $r['status'] === 'pending')); ?></h2>
                 </div>
 
             </div>
@@ -174,7 +163,8 @@ catch (PDOException $e)
 
                 <div class="stat-info">
                     <p>Rejected</p>
-                    <h2><?php echo $rejected; ?></h2>
+                    <h2><?php echo count(array_filter($registrations,
+                        fn($r) => $r['status'] === 'rejected')); ?></h2>
                 </div>
 
             </div>
@@ -187,7 +177,7 @@ catch (PDOException $e)
             <div class="card-heading">
 
                 <div>
-                    <h2>Conference <?php echo $conference['title'] ?>'s Capacity</h2>
+                    <h2>Conference <?php echo $title ?>'s Capacity</h2>
                     <p>Overview of available registration places.</p>
                 </div>
 
@@ -226,13 +216,10 @@ catch (PDOException $e)
             </div>
 
             <p class="capacity-note">
-                <?php echo $waitlisted; ?> registrant(s) currently waitlisted.
+                <?php echo count($waitlisted); ?> registrant(s) currently waitlisted.
             </p>
 
         </section>
-
-
-        <!-- Latest Registrations -->
 
         <section class="dashboard-card latest-section">
 
@@ -265,9 +252,9 @@ catch (PDOException $e)
 
                     <tbody>
 
-                        <?php if (!empty($latestRegistrations)): ?>
+                        <?php if (!empty($waitlisted)): ?>
 
-                            <?php foreach ($latestRegistrations as $registration): ?>
+                            <?php foreach ($waitlisted as $registration): ?>
 
                                 <tr>
 
@@ -331,16 +318,13 @@ catch (PDOException $e)
 
         </section>
 
-
-        <!-- Additional Statistics -->
-
         <section class="dashboard-card additional-stats">
 
             <h2>Other Registration Information</h2>
 
             <div class="additional-stat-item">
                 <span>Waitlisted Registrations</span>
-                <strong><?php echo $waitlisted; ?></strong>
+                <strong><?php echo count($waitlisted); ?></strong>
             </div>
 
             <div class="additional-stat-item">

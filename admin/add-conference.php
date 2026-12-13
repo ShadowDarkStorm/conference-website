@@ -54,9 +54,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $conference['capacity'] = $capacityInput;
 
 
-    // Validation
-
-    if ($conference['title'] === '') {
+    if ($conference['title'] === '')
+    {
         $errors[] = "Conference title is required.";
     }
 
@@ -118,9 +117,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     ) {
         $errors[] = "Capacity must be a positive whole number.";
     }
-
-
-    // Insert Conference
 
     if (empty($errors)) {
 

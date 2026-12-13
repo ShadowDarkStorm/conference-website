@@ -211,7 +211,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     else {
 
-                        // Determine actual MIME type
                         $finfo = new finfo(FILEINFO_MIME_TYPE);
 
                         $mime_type = $finfo->file($file['tmp_name']);
@@ -230,7 +229,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                         else {
 
-                            // Create dedicated upload directory
                             if (
                                 !is_dir($upload_dir) &&
                                 !mkdir($upload_dir, 0755, true)
@@ -248,7 +246,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                             else {
 
-                                // Generate a secure random filename
                                 $extension = $allowed_types[$mime_type];
 
                                 $filename = bin2hex(random_bytes(16))
@@ -263,7 +260,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     )
                                 ) {
 
-                                    // Save only the relative file path
                                     $certificate = 'assets/uploads/certificates/'
                                         . $filename;
 

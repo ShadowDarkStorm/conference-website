@@ -9,7 +9,6 @@ $selected_id = filter_input(INPUT_GET, 'conference_id', FILTER_VALIDATE_INT);
 
 try {
 
-    // Fetch all conferences
     $stmt = $pdo->query("
         SELECT id, title, venue, address, description, theme,
                latitude, longitude
@@ -19,7 +18,6 @@ try {
 
     $conferences = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-    // Fetch selected conference
     if (!empty($conferences)) {
 
         if ($selected_id) {
@@ -36,7 +34,6 @@ try {
 
         }
 
-        // Default to the latest conference if none selected
         if (!$conference) {
             $conference = $conferences[0];
         }
@@ -127,10 +124,6 @@ catch (PDOException $e)
 
                             <div class="info-item">
 
-                                <div class="info-icon">
-                                    <i class="fas fa-map-marker-alt"></i>
-                                </div>
-
                                 <div>
                                     <h4>Address</h4>
 
@@ -144,10 +137,6 @@ catch (PDOException $e)
                             </div>
 
                             <div class="info-item">
-
-                                <div class="info-icon">
-                                    <i class="fas fa-calendar-alt"></i>
-                                </div>
 
                                 <div>
                                     <h4>Conference</h4>
@@ -164,10 +153,6 @@ catch (PDOException $e)
                             <?php if (!empty($conference['theme'])): ?>
 
                                 <div class="info-item">
-
-                                    <div class="info-icon">
-                                        <i class="fas fa-lightbulb"></i>
-                                    </div>
 
                                     <div>
                                         <h4>Theme</h4>

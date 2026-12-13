@@ -151,7 +151,6 @@
                     <div
                         class="form-group full-width"
                         id="certificate-group"
-                        style="display: <?php echo (($_POST['category'] ?? '') === 'Student') ? 'block' : 'none'; ?>;"
                     >
 
                         <label for="certificate">
